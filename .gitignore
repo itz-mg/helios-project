@@ -1,0 +1,25 @@
+﻿# Runtime databases, logs, and LLM weights on Pi 5
+software/influxdb/data/
+software/influxdb/config/
+software/grafana/data/
+software/ollama/
+software/mosquitto/data/
+software/mosquitto/log/
+
+# PlatformIO / Arduino build artifacts
+.pio/
+build/
+*.bin
+*.elf
+
+# Python & Node
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db

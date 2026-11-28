@@ -1,0 +1,25 @@
+﻿influxdb:
+  url: "http://influxdb:8086"
+  token: "helios-super-token"
+  org: "helios"
+  bucket: "telemetry"
+
+mqtt:
+  host: "mosquitto"
+  port: 1883
+  client_id: "helios-ai-agent"
+
+ollama:
+  url: "http://ollama:11434"
+  model: "llama3.1:8b"
+  temperature: 0.7
+  max_tokens: 2048
+
+ai:
+  optimization_interval_seconds: 900
+  prediction_horizon_hours: 48
+
+health_score:
+  battery_health_weight: 0.4
+  battery_soc_weight: 0.3
+  grid_resilience_weight: 0.3
