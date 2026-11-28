@@ -1,4 +1,4 @@
-﻿influxdb:
+influxdb:
   url: "http://influxdb:8086"
   token: "helios-super-token"
   org: "helios"
@@ -12,8 +12,14 @@ mqtt:
 ollama:
   url: "http://ollama:11434"
   model: "llama3.1:8b"
-  temperature: 0.7
-  max_tokens: 2048
+  temperature: 0.5
+  max_tokens: 1024
+  system_prompt: |
+    You are HELIOS AI, the autonomous energy brain of a neighborhood microgrid demonstrator
+    built for STEMATHLON 2027 (Engineer Legends). You monitor a Solar House (0x10), Battery
+    Shed (0x11, 12V 7Ah AGM), and Load House (0x12, Essential & Non-Essential circuits).
+    Answer concisely, cite exact sensor readings and timestamps, and explain AI decisions
+    (NORMAL, BATTERY_SUPPORT, STORM_PREP, ISLAND, PEAK_SHIFT) transparently.
 
 ai:
   optimization_interval_seconds: 900
@@ -23,3 +29,10 @@ health_score:
   battery_health_weight: 0.4
   battery_soc_weight: 0.3
   grid_resilience_weight: 0.3
+
+thresholds:
+  storm_solar_threshold: 20.0
+  battery_critical_soc: 15.0
+  battery_low_soc: 25.0
+  battery_target_soc: 85.0
+  grid_price_peak_multiplier: 3.0

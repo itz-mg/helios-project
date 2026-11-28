@@ -1,4 +1,4 @@
-﻿# Runtime databases, logs, and LLM weights on Pi 5
+# Runtime databases, logs, and LLM weights on Pi 5
 software/influxdb/data/
 software/influxdb/config/
 software/grafana/data/

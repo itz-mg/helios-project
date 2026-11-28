@@ -1,4 +1,4 @@
-﻿services:
+services:
   mosquitto:
     image: eclipse-mosquitto:2
     container_name: helios-mqtt
@@ -52,4 +52,26 @@
       - "11434:11434"
     volumes:
       - ./ollama:/root/.ollama
+    restart: unless-stopped
+
+  ai-agent:
+    build:
+      context: ..
+      dockerfile: ai-agent/Dockerfile
+    container_name: helios-ai-agent
+    ports:
+      - "8000:8000"
+    environment:
+      - INFLUX_URL=http://influxdb:8086
+      - INFLUX_TOKEN=helios-super-token
+      - INFLUX_ORG=helios
+      - INFLUX_BUCKET=telemetry
+      - MQTT_HOST=mosquitto
+      - MQTT_PORT=1883
+      - OLLAMA_URL=http://ollama:11434
+      - OLLAMA_MODEL=llama3.1:8b
+    depends_on:
+      - mosquitto
+      - influxdb
+      - ollama
     restart: unless-stopped
